@@ -60,41 +60,57 @@ def draw_sleeping_scene(frame: int) -> Image.Image:
     breathe = [0, 0, -1, -1, 0, 0, 0, 0][frame]
     ear_twitch = 1 if frame == 4 else 0
 
-    # Front-left three-quarter bed: wide foot in the foreground, headboard back-right.
-    poly(draw, [(5, 43), (45, 28), (59, 38), (20, 62)], PINK_DARK)
-    poly(draw, [(5, 43), (20, 62), (20, 64), (4, 48)], RED_DARK)
-    poly(draw, [(20, 62), (59, 38), (59, 44), (22, 64)], PINK_DARK)
-    poly(draw, [(43, 30), (56, 28), (60, 37), (49, 40)], PINK_DARK)
-    ellipse(draw, (35, 31, 56, 45), PINK_LIGHT)
+    # A soft circular pet nest seen from slightly above and in front.
+    ellipse(draw, (3, 26, 61, 62), PINK_DARK)
+    ellipse(draw, (5, 25, 59, 57), PINK)
+    ellipse(draw, (10, 30, 54, 52), PINK_LIGHT)
+    draw.rectangle((5, 44, 59, 55), fill=PINK)
+    draw.rectangle((7, 51, 57, 59), fill=PINK_DARK)
+    line(draw, [(8, 48), (15, 52), (23, 50), (31, 54),
+                (40, 51), (49, 54), (57, 50)], PINK_LIGHT, 2)
+    for x, y in ((11, 52), (18, 55), (29, 54), (39, 55), (49, 52)):
+        draw.rectangle((x, y, x + 3, y + 3), fill=PINK)
 
-    ox = -1
-    oy = -1 + breathe
-    poly(draw, [(29 + ox, 39 + oy), (32 + ox, 27 + oy),
-                (39 + ox, 36 + oy)], FUR)
-    poly(draw, [(45 + ox, 35 + oy), (54 + ox, 27 + oy + ear_twitch),
-                (56 + ox, 40 + oy)], FUR)
-    draw.rounded_rectangle((27 + ox, 35 + oy, 57 + ox, 51 + oy), radius=8,
+    # Curled torso and tail sit inside the raised rim on the right.
+    ellipse(draw, (30, 30 + breathe, 55, 49 + breathe), FUR)
+    ellipse(draw, (40, 36 + breathe, 57, 52 + breathe), FUR)
+    line(draw, [(48, 40 + breathe), (53, 44 + breathe),
+                (49, 48 + breathe), (43, 47 + breathe)], FUR_LIGHT, 2)
+
+    # Front-facing sleeping head fills the center of the nest.
+    poly(draw, [(14, 34 + breathe), (17, 20 + breathe),
+                (27, 31 + breathe)], FUR)
+    poly(draw, [(35, 30 + breathe), (45, 20 + breathe + ear_twitch),
+                (48, 35 + breathe)], FUR)
+    poly(draw, [(18, 30 + breathe), (19, 25 + breathe),
+                (24, 31 + breathe)], EAR, width=1)
+    poly(draw, [(39, 29 + breathe), (43, 25 + breathe),
+                (44, 33 + breathe)], EAR, width=1)
+    draw.rounded_rectangle((11, 28 + breathe, 48, 48 + breathe), radius=10,
                            fill=FUR, outline=OUTLINE, width=2)
-    draw.rectangle((31 + ox, 38 + oy, 55 + ox, 44 + oy), fill=FUR)
-    line(draw, [(36 + ox, 44 + oy), (40 + ox, 44 + oy)], EYE, 1)
-    line(draw, [(48 + ox, 43 + oy), (52 + ox, 42 + oy)], EYE, 1)
-    ellipse(draw, (43 + ox, 45 + oy, 47 + ox, 48 + oy), NOSE, width=1)
-    ellipse(draw, (47 + ox, 27 + oy, 56 + ox, 36 + oy), RED)
-    ellipse(draw, (53 + ox, 29 + oy, 61 + ox, 38 + oy), RED)
-    ellipse(draw, (51 + ox, 30 + oy, 57 + ox, 36 + oy), RED_DARK, width=1)
+    draw.rectangle((15, 32 + breathe, 45, 41 + breathe), fill=FUR)
+    line(draw, [(18, 39 + breathe), (24, 40 + breathe)], OUTLINE, 2)
+    line(draw, [(35, 40 + breathe), (41, 39 + breathe)], OUTLINE, 2)
+    ellipse(draw, (27, 41 + breathe, 32, 45 + breathe), NOSE, width=1)
+    for dy, slope in ((36, -1), (40, 0), (44, 1)):
+        line(draw, [(13, dy + breathe), (6, dy + breathe + slope)], OUTLINE, 1)
+        line(draw, [(46, dy + breathe), (53, dy + breathe + slope)], OUTLINE, 1)
 
-    # Slanted blanket covers the body and reinforces the receding bed plane.
-    poly(draw, [(6, 44 + breathe), (28, 39 + breathe),
-                (54, 47 + breathe), (20, 62)], PINK)
-    poly(draw, [(7, 48 + breathe), (20, 61), (20, 64), (6, 52 + breathe)], PINK_DARK)
-    for x, y in ((12, 48), (20, 46), (28, 45), (22, 54), (31, 51), (40, 49)):
-        draw.rectangle((x, y + breathe, x + 3, y + 3 + breathe), fill=PINK_LIGHT)
-        draw.point((x + 1, y - 1 + breathe), fill=CREAM)
+    # Bow remains attached to her left ear.
+    ellipse(draw, (35, 20 + breathe, 44, 30 + breathe), RED)
+    ellipse(draw, (42, 22 + breathe, 51, 32 + breathe), RED)
+    ellipse(draw, (40, 24 + breathe, 46, 30 + breathe), RED_DARK, width=1)
+
+    # Two forepaws rest side by side beneath the chin.
+    ellipse(draw, (17, 43 + breathe, 29, 52 + breathe), FUR)
+    ellipse(draw, (29, 43 + breathe, 41, 52 + breathe), FUR)
+    line(draw, [(20, 49 + breathe), (25, 49 + breathe)], FUR_LIGHT, 1)
+    line(draw, [(32, 49 + breathe), (37, 49 + breathe)], FUR_LIGHT, 1)
 
     if frame in (1, 2):
-        draw.text((51, 17 - (frame - 1) * 2), "z", fill=PINK_DARK)
+        draw.text((8, 18 - (frame - 1) * 2), "z", fill=PINK_DARK)
     if frame == 2:
-        draw.text((55, 10), "Z", fill=GOLD)
+        draw.text((5, 11), "Z", fill=GOLD)
     return image
 
 

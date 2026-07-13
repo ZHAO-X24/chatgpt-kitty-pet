@@ -59,14 +59,12 @@ The pet uses Codex's existing animation states rather than a separate timer or
 application modification. This keeps the behavior synchronized with the real
 task lifecycle:
 
-- `idle`: Black Kitty sleeps in a compact pink bed. A pink pillow and patterned
-  pink blanket frame the face while the character breathes gently, shifts an
-  ear, and briefly opens or closes her eyes. The scene uses a three-quarter view
-  from the front-left: the wider foot of the bed points toward the lower-left,
-  the headboard recedes toward the upper-right, and the character lies slightly
-  turned on the pillow. The bed is a self-contained prop near the cell baseline;
-  no bedroom wall, window, lamp, nightstand, or other room background is
-  included.
+- `idle`: Black Kitty curls up in a soft pink circular pet nest. Her face points
+  toward the viewer with closed eyes, both front paws rest side by side beneath
+  her chin, and her curled torso and tail remain visible on the right. The nest
+  uses a slightly elevated front view with a raised rim and a small stitched
+  pattern. There is no headboard, blanket, bedroom wall, window, lamp,
+  nightstand, or other room background.
 - `running`: Black Kitty works at a small silver laptop. Her paws alternate over
   the hidden keyboard and her head leans toward the hidden screen. This also
   uses a front-left three-quarter view: the character sits toward the
@@ -125,8 +123,9 @@ The work is complete when all of the following pass:
   dress pattern, baseline, and outline weight.
 - Animated previews for all eleven states show no layout jumps or unintended
   flicker.
-- Playback review confirms that idle reads as sleeping in bed, running reads as
-  typing on a laptop, and jumping reads as the five-phase sparkle celebration.
+- Playback review confirms that idle reads as sleeping in a pet nest, running
+  reads as typing on a laptop, and jumping reads as the five-phase sparkle
+  celebration.
 - Codex `Settings > Pets` discovers `Black Kitty` after refresh.
 - Selecting the pet displays it in the floating overlay at minimum, default,
   and maximum supported sizes without blur, clipping, or unreadable features.
