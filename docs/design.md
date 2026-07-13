@@ -35,16 +35,16 @@ installed app (`26.707.61608`, build `5200`):
 - Every cell has identical dimensions and a transparent background.
 - The character is aligned to the same baseline and optical center in every
   frame, except for intentional jump displacement.
-- Empty positions in shorter animation rows repeat the final useful pose so
-  every grid cell remains valid.
+- Positions after the final used frame in shorter animation rows remain fully
+  transparent, as required by the v2 animation contract.
 
 Rows, in order:
 
-1. Idle: six subtle breathing/blinking frames, then held poses.
+1. Idle: six subtle breathing/blinking frames.
 2. Running right: eight-frame right-facing walk/run loop.
 3. Running left: eight-frame mirrored left-facing loop, with the bow remaining
    anatomically attached to the same ear rather than being blindly mirrored.
-4. Waving: four-frame wave sequence followed by held poses.
+4. Waving: four-frame wave sequence.
 5. Jumping: five-frame crouch, rise, peak, fall, and land sequence.
 6. Failed: eight-frame disappointed sequence with lowered ears and posture.
 7. Waiting: six-frame attentive waiting sequence.
@@ -79,8 +79,9 @@ task lifecycle:
   at the peak, accompanied by a few smaller glints, then disappear during the
   landing. The effect remains inside the cell and does not obscure the face,
   bow, or silhouette.
-- `review`: remains a short, pleased inspection pose so completion-related app
-  states still have a distinct valid animation even when the jump is not used.
+- `review`: uses the same five-phase sparkle celebration, followed by a stable
+  settled frame. This ensures the completed-output state visibly jumps even
+  when Codex selects `review` rather than the separate `jumping` state.
 
 All props and effects use hard pixel edges, the established limited palette,
 and fully transparent surroundings. They must remain recognizable at the
@@ -118,8 +119,8 @@ The work is complete when all of the following pass:
 
 - The manifest parses and the sprite file opens successfully.
 - The image has transparency and the exact 8-by-11 grid geometry.
-- All 88 cells contain valid, bounded artwork without clipping or cross-cell
-  bleed.
+- All used cells contain valid, bounded artwork without clipping or cross-cell
+  bleed, and all contractually unused tail cells are fully transparent.
 - Contact-sheet review confirms consistent proportions, palette, bow placement,
   dress pattern, baseline, and outline weight.
 - Animated previews for all eleven states show no layout jumps or unintended

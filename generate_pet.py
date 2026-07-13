@@ -160,6 +160,8 @@ def draw_cat(state: str, frame: int) -> Image.Image:
         return draw_sleeping_scene(frame)
     if state == "running":
         return draw_working_scene(frame)
+    if state == "review":
+        return draw_cat("jumping", min(frame, 4))
 
     image = Image.new("RGBA", (ART_CELL, ART_CELL), TRANSPARENT)
     draw = ImageDraw.Draw(image)
@@ -298,14 +300,28 @@ def draw_cat(state: str, frame: int) -> Image.Image:
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     states = ["idle", "right", "left", "waving", "jumping", "failed", "waiting", "running", "review", "look-up", "look-down"]
+    used_frames = {
+        "idle": 6,
+        "right": 8,
+        "left": 8,
+        "waving": 4,
+        "jumping": 5,
+        "failed": 8,
+        "waiting": 6,
+        "running": 6,
+        "review": 6,
+        "look-up": 8,
+        "look-down": 8,
+    }
     sheet = Image.new("RGBA", (CELL_W * COLS, CELL_H * ROWS), TRANSPARENT)
     frames = []
     for row, state in enumerate(states):
         row_frames = []
         for col in range(COLS):
             frame = draw_cat(state, col)
-            scaled = frame.resize((CELL_W, ART_CELL * 3), Image.Resampling.NEAREST)
-            sheet.alpha_composite(scaled, (col * CELL_W, row * CELL_H + CELL_H - scaled.height - 3))
+            if col < used_frames[state]:
+                scaled = frame.resize((CELL_W, ART_CELL * 3), Image.Resampling.NEAREST)
+                sheet.alpha_composite(scaled, (col * CELL_W, row * CELL_H + CELL_H - scaled.height - 3))
             row_frames.append(frame.resize((ART_CELL * PREVIEW_SCALE, ART_CELL * PREVIEW_SCALE), Image.Resampling.NEAREST))
         frames.append(row_frames)
 
@@ -314,7 +330,7 @@ def main():
     draw_cat("idle", 0).resize((256, 256), Image.Resampling.NEAREST).save(OUT / "preview.png")
 
     for row, state in enumerate(states):
-        seq = frames[row][:6 if state in {"idle", "waiting", "running", "review"} else 8]
+        seq = frames[row][:used_frames[state]]
         seq[0].save(OUT / f"preview-{state}.gif", save_all=True, append_images=seq[1:],
                     duration=150, loop=0, disposal=2, transparency=0)
 
